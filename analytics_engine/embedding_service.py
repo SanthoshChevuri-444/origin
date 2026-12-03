@@ -23,7 +23,7 @@ OUTPUT_DIMENSION = VECTOR_SIZE
 if OUTPUT_DIMENSION != 768:
     raise ValueError("Expected embedding dimension of 768.")
 
-api_key = __import__("os").getenv("GEMINI_API_KEY")
+api_key = __import__("os").getenv("GEMINI_API_KEY") or __import__("os").getenv("GOOGLE_API_KEY")
 
 if not api_key:
     raise RuntimeError("GEMINI_API_KEY is missing from the project .env file.")
