@@ -10,7 +10,7 @@ ENV_PATH = ROOT_DIR / "backend" / ".env"
 
 load_dotenv(ENV_PATH)
 
-api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
     raise ValueError("GEMINI_API_KEY is missing from .env")
