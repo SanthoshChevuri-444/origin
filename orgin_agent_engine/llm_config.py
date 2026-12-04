@@ -1,9 +1,13 @@
 import time
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.runnables import RunnableLambda
 
-load_dotenv()
+_BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(_BASE_DIR / ".env")
+load_dotenv(_BASE_DIR.parent / "analytics_engine" / ".env")
+load_dotenv(_BASE_DIR.parent / ".env")
 
 ACTIVE_MODELS = [
     "gemini-3.5-flash-lite",

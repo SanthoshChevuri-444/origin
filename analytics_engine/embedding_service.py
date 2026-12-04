@@ -1,4 +1,6 @@
 
+import os
+import sys
 import math
 from typing import Sequence
 
@@ -8,14 +10,19 @@ from google.genai.errors import APIError
 from dotenv import load_dotenv
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 try:
     from qdrant_service.config import VECTOR_SIZE
 except ImportError:
-    from config import VECTOR_SIZE
+    VECTOR_SIZE = 768
 
-# Load the project's root .env file
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# Load .env files (analytics_engine/.env, root .env, backend/.env)
+load_dotenv(Path(__file__).resolve().parent / ".env")
 load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(PROJECT_ROOT / "backend" / ".env")
 
 MODEL_NAME = "gemini-embedding-2"
 OUTPUT_DIMENSION = VECTOR_SIZE
@@ -23,10 +30,10 @@ OUTPUT_DIMENSION = VECTOR_SIZE
 if OUTPUT_DIMENSION != 768:
     raise ValueError("Expected embedding dimension of 768.")
 
-api_key = __import__("os").getenv("GEMINI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
 if not api_key:
-    raise RuntimeError("GEMINI_API_KEY is missing from the project .env file.")
+    raise RuntimeError("GEMINI_API_KEY or GOOGLE_API_KEY is missing from .env.")
 
 client = genai.Client(api_key=api_key)
 

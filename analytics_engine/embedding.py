@@ -6,14 +6,14 @@ from google import genai
 from google.genai import types
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-ENV_PATH = ROOT_DIR / "backend" / ".env"
+load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv(ROOT_DIR / "backend" / ".env")
+load_dotenv(ROOT_DIR / ".env")
 
-load_dotenv(ENV_PATH)
-
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
 if not api_key:
-    raise ValueError("GEMINI_API_KEY is missing from .env")
+    raise ValueError("GEMINI_API_KEY or GOOGLE_API_KEY is missing from .env")
 
 client = genai.Client(api_key=api_key)
 
